@@ -1,7 +1,7 @@
-<div align='center'>GrenXKontlV2</div>
+<div align='center'>rapzrapzofficial</div>
 
 <p align="center">
-  <img src="https://ganga--link--ghhzdp9sv8hk.code.run/i/zpmk7pic40.jpg" width="180" alt="GrenXKontlV2"/>
+  <img src="https://ganga--link--ghhzdp9sv8hk.code.run/i/ibznnmwp6x.jpg" width="180" alt="rapzrapzofficial"/>
 </p>
 
 ---
@@ -11,13 +11,13 @@
 ![source](https://img.shields.io/badge/source-GitHub-black.svg)
 ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
 
-Pustaka WebSockets untuk berinteraksi dengan WhatsApp Web, dikelola dengan merek GrenXKontlV2.
+Pustaka WebSockets untuk berinteraksi dengan WhatsApp Web, dikelola dengan merek **rapzrapzofficial**.
 Proyek ini merupakan fork yang dibangun di atas Baileys oleh WhiskeySockets.
 
 </div>
 
 ---
-```markdown
+
 ## Daftar Isi
 
 - [Instalasi](#instalasi)
@@ -29,7 +29,11 @@ Proyek ini merupakan fork yang dibangun di atas Baileys oleh WhiskeySockets.
 - [Mengirim Pesan](#mengirim-pesan)
 - [Helper sendMessage Sederhana](#helper-sendmessage-sederhana)
 - [Fitur Gabungan (1.1.0)](#fitur-gabungan-110)
+- [Auto Reply Terhubung ke Socket](#auto-reply-terhubung-ke-socket)
+- [Rich Interactive Messages](#rich-interactive-messages)
+- [Interactive Response Handler](#interactive-response-handler)
 - [Catatan Chat Pribadi vs Grup](#catatan-chat-pribadi-vs-grup)
+- [Validasi dan Pengujian](#validasi-dan-pengujian)
 - [Kredit](#kredit)
 - [Kontribusi](#kontribusi)
 - [Disclaimer](#disclaimer)
@@ -38,45 +42,44 @@ Proyek ini merupakan fork yang dibangun di atas Baileys oleh WhiskeySockets.
 
 ## Instalasi
 
-Membutuhkan Node.js 20+ (paket ini hanya ESM; lihat [Impor](#impor)).
+Membutuhkan **Node.js 20+** (paket ini hanya ESM; lihat [Impor](#impor)).
 
-Dari npm registry (setelah dipublikasikan):
+Dari npm registry:
 
 ```bash
-npm install @grenxkontlv2/baileys
+npm install @rapzrapzofficial/baileys
 ```
 
 Langsung dari GitHub:
 
 ```bash
-npm install github:GrenXKontlV2/Baileys
+npm install github:rapzrapzofficial/Baileys
 ```
 
 Atau tambahkan ke package.json secara manual:
 
 ```json
 "dependencies": {
-  "@grenxkontlv2/baileys": "latest"
+  "@rapzrapzofficial/baileys": "latest"
 }
 ```
 
 Sudah punya bot yang dibangun dengan @whiskeysockets/baileys asli dan tidak ingin mengubah setiap
-require/import di kodebase? Alias nama dependensinya saja, agar nama paket asli
-mengarah ke fork ini:
+require/import di kodebase? Alias nama dependensinya saja:
 
 ```json
 "dependencies": {
-  "@whiskeysockets/baileys": "npm:@grenxkontlv2/baileys"
+  "@whiskeysockets/baileys": "npm:@rapzrapzofficial/baileys"
 }
 ```
 
 Dengan alias ini, tetap gunakan require('@whiskeysockets/baileys') di kode kamu — npm akan
 mengarahkannya ke fork ini di balik layar.
 
-Kamu juga bisa pin ke branch atau commit tertentu:
+Pin ke branch atau commit tertentu:
 
 ```bash
-npm install github:GrenXKontlV2/Baileys#main
+npm install github:rapzrapzofficial/Baileys#main
 ```
 
 ---
@@ -86,7 +89,7 @@ Impor
 ESM (berfungsi di semua versi Node.js yang didukung):
 
 ```javascript
-import makeWASocket, { Browsers, DisconnectReason } from '@grenxkontlv2/baileys';
+import makeWASocket, { Browsers, DisconnectReason } from '@rapzrapzofficial/baileys';
 ```
 
 CommonJS: paket ini hanya ESM, jadi require() hanya berfungsi di Node.js 22.12+ atau 20.19+
@@ -95,7 +98,7 @@ CommonJS: paket ini hanya ESM, jadi require() hanya berfungsi di Node.js 22.12+ 
 ```javascript
 const {
   default: makeWASocket,
-} = require('@grenxkontlv2/baileys');
+} = require('@rapzrapzofficial/baileys');
 ```
 
 ---
@@ -108,10 +111,10 @@ Dengan QR Code
 const {
   default: makeWASocket,
   Browsers
-} = require('@grenxkontlv2/baileys');
+} = require('@rapzrapzofficial/baileys');
 
 const client = makeWASocket({
-  browser: Browsers.grenxkontlv2('Chrome')
+  browser: Browsers.rapzrapzofficial('Chrome')
 });
 
 client.ev.on('connection.update', ({ connection, qr }) => {
@@ -127,13 +130,13 @@ const {
   default: makeWASocket,
   fetchLatestWAWebVersion,
   Browsers
-} = require('@grenxkontlv2/baileys');
+} = require('@rapzrapzofficial/baileys');
 
 async function start() {
   const { version } = await fetchLatestWAWebVersion();
 
   const client = makeWASocket({
-    browser: Browsers.grenxkontlv2('Chrome'),
+    browser: Browsers.rapzrapzofficial('Chrome'),
     printQRInTerminal: false,
     version,
     aiLabel: false
@@ -160,10 +163,10 @@ Cara Kerja
 
 · Deteksi dilakukan di handler CB:stream:error dan CB:failure.
 · Keyword yang dianggap banned: banned, ban, restricted, blocked, account_locked,
-sender_banned, spam.
+  sender_banned, spam.
 · Status code 401 (loggedOut) dan 403 juga dianggap banned.
 · Saat terdeteksi, socket memancarkan event connection.update dengan payload senderBanned,
-lalu memanggil end() dengan status loggedOut agar koneksi langsung diputus.
+  lalu memanggil end() dengan status loggedOut agar koneksi langsung diputus.
 
 Menangkap Peringatan
 
@@ -210,9 +213,9 @@ Keep-Alive Bawaan (Lebih Toleran)
 Logika keep-alive di lib/Socket/socket.js sudah diperbaiki agar tidak mudah memutus koneksi:
 
 · Timeout limit diubah dari keepAliveIntervalMs + 5000 menjadi
-(keepAliveIntervalMs * 2) + 10000.
+  (keepAliveIntervalMs * 2) + 10000.
 · Jika pengiriman ping gagal, koneksi tidak langsung diputus; hanya dicatat sebagai warning.
-Koneksi baru diputus jika waktu timeoutLimit benar-benar terlampaui.
+  Koneksi baru diputus jika waktu timeout limit benar-benar terlampaui.
 
 Atur interval di makeWASocket:
 
@@ -227,9 +230,7 @@ Reconnect Otomatis (Modul Pendukung)
 Library ini tidak melakukan reconnect otomatis. Untuk koneksi yang lebih stabil, gunakan modul
 pihak ketiga di lapisan aplikasi:
 
-baileys-keep-alive
-
-Menjaga koneksi tetap hidup dengan exponential backoff dan heartbeat.
+baileys-keep-alive — menjaga koneksi tetap hidup dengan exponential backoff dan heartbeat.
 
 ```javascript
 import { keepAlive } from 'baileys-keep-alive';
@@ -240,9 +241,7 @@ const ka = keepAlive(sock, {
 });
 ```
 
-baileys-antiban
-
-Melindungi sesi dari reconnect loop dan korupsi kredensial.
+baileys-antiban — melindungi sesi dari reconnect loop dan korupsi kredensial.
 
 ```javascript
 import { reconnectThrottle } from 'baileys-antiban';
@@ -266,7 +265,7 @@ Menyimpan Data
 const {
   default: makeWASocket,
   makeInMemoryStore
-} = require('@grenxkontlv2/baileys');
+} = require('@rapzrapzofficial/baileys');
 const pino = require('pino');
 
 const store = makeInMemoryStore({
@@ -291,27 +290,26 @@ pesan juga disinkronkan ke perangkat lain milikmu sendiri (ponsel lain/sesi What
 login ke akun yang sama). Ini tidak memengaruhi pengiriman ke penerima.
 
 · noSelfSync: true — pesan dikirim ke penerima seperti biasa, tetapi tidak disinkronkan
-ke perangkat lain milikmu. Berguna saat kamu tidak ingin pesan muncul di sesi lain yang tertaut
-(misalnya pengiriman senyap/otomatis dari akun bot).
+  ke perangkat lain milikmu. Berguna saat kamu tidak ingin pesan muncul di sesi lain yang tertaut
+  (misalnya pengiriman senyap/otomatis dari akun bot).
 · noSelfSync: false (default) — perilaku normal. Pesan dikirim ke penerima dan juga
-disinkronkan ke perangkat lain milikmu, sehingga muncul di semua tempat kamu login, seperti
-mengirim dari aplikasi WhatsApp resmi.
+  disinkronkan ke perangkat lain milikmu, sehingga muncul di semua tempat kamu login.
 
 ```javascript
 await client.relayMessage(m.chat, {
-  conversation: "Hello from GrenXKontlV2"
+  conversation: "Hello from rapzrapzofficial"
 }, {
   noSelfSync: true
 });
 
 await client.relayMessage(m.chat, {
-  conversation: "Hello from GrenXKontlV2"
+  conversation: "Hello from rapzrapzofficial"
 }, {
   noSelfSync: false
 });
 
 await client.sendMessage(m.chat, {
-  text: "Hello from GrenXKontlV2"
+  text: "Hello from rapzrapzofficial"
 }, {
   noSelfSync: true
 });
@@ -321,7 +319,7 @@ Mengirim orderMessage
 
 ```javascript
 const fs = require('fs');
-const thumbnail = fs.readFileSync('./grenxkontlv2thumb.jpg');
+const thumbnail = fs.readFileSync('./rapzrapzofficialthumb.jpg');
 
 await client.sendMessage(m.chat, {
   thumbnail,
@@ -357,7 +355,7 @@ await client.relayMessage(m.chat, {
   productMessage: {
     title: "Produk.pdf",
     description: "Deskripsi produk",
-    thumbnail: { url: "./grenxkontlv2thumb.jpg" },
+    thumbnail: { url: "./rapzrapzofficialthumb.jpg" },
     productId: "EXAMPLE_TOKEN",
     retailerId: "EXAMPLE_RETAILER_ID",
     url: "https://example.com",
@@ -379,7 +377,7 @@ Mengirim interactiveMessage
 
 ```javascript
 await client.sendMessage(m.chat, {
-  image: { url: "./grenxkontlv2img.jpg" },
+  image: { url: "./rapzrapzofficialimg.jpg" },
   text: "body",
   title: "title",
   footer: "footer",
@@ -443,7 +441,7 @@ await client.sendText(m.chat, "Halo!", {
 Mengirim Gambar
 
 ```javascript
-await client.sendImage(m.chat, { url: "./grenxkontlv2img.jpg" }, "Caption", {
+await client.sendImage(m.chat, { url: "./rapzrapzofficialimg.jpg" }, "Caption", {
   contextInfo: {
     mentionedJid: [m.chat]
   }
@@ -481,7 +479,7 @@ await client.sendVideo(m.chat, { url: "./video.mp4" }, "Caption", {
 Mengirim Audio
 
 ```javascript
-await client.sendAudio(m.chat, { url: "./grenxkontlv2audio.mp3" }, {
+await client.sendAudio(m.chat, { url: "./rapzrapzofficialaudio.mp3" }, {
   contextInfo: {
     mentionedJid: [m.chat]
   }
@@ -568,69 +566,36 @@ await client.statusMention(m.chat, {
 
 Fitur Gabungan (1.1.0)
 
-GrenXKontlV2 1.1.0 menggabungkan lapisan tambahan dari fork wbails di atas inti GrenXKontlV2:
+rapzrapzofficial 1.1.0 menggabungkan lapisan tambahan di atas inti rapzrapzofficial:
 
-· Lapisan privasi, interop, GraphQL/Wamo, dan message-builder sock.* (lihat
-lib/Socket/privacy.js, interop.js, graphql.js, message-builder.js).
+· Lapisan privasi, interop, GraphQL/Wamo, dan message-builder sock.*
+  (lihat lib/Socket/privacy.js, interop.js, graphql.js, message-builder.js).
 · Protokol USync tambahan: business, picture, text status, sidelist, feature (lib/WAUSync/).
 · Pesan sticker pack ({ stickerPacks: {...} }) dan helper metadata stiker
-(lib/Utils/sticker.js, membutuhkan ffmpeg di PATH untuk konversi stiker).
+  (lib/Utils/sticker.js, membutuhkan ffmpeg di PATH untuk konversi stiker).
 · useSqliteAuthState (membutuhkan Node 22.5+ karena memakai node:sqlite; dimuat secara lazy,
-jadi Node 20 tidak terpengaruh kecuali kamu memanggilnya).
+  jadi Node 20 tidak terpengaruh kecuali kamu memanggilnya).
 · Helper persistensi makeInMemoryStore: writeToFile, readFromFile, writeToFileInterval.
 · Fallback cstoken 1:1: menyimpan salt NCT dari sinkronisasi app-state dan melampirkan cstoken
-pada pengiriman privat yang tidak memiliki tctoken. Nonaktifkan per pesan dengan
-{ cstoken: false }.
-
-Implementasi newsletter adalah milik WaBail (lib/Socket/newsletter.js) dan dipakai tanpa perubahan.
+  pada pengiriman privat yang tidak memiliki tctoken. Nonaktifkan per pesan dengan
+  { cstoken: false }.
 
 Fitur Baru di Versi Ini
 
 · Anti-Ban Sender: deteksi otomatis banned/restricted/blocked, lepas sender, dan peringatan
-user lewat event connection.update. Lihat Anti-Ban Sender.
+  user lewat event connection.update. Lihat Anti-Ban Sender.
 · Keep-Alive Lebih Toleran: timeout limit diperpanjang dan kegagalan ping tidak langsung
-memutus koneksi. Lihat Keep-Alive & Reconnect.
+  memutus koneksi. Lihat Keep-Alive & Reconnect.
 
 ---
 
-Catatan Chat Pribadi vs Grup
-
-· Balas ke msg.key.remoteJid apa adanya. Di chat pribadi bisa berupa @lid; bentuk nomor
-telepon ada di msg.key.remoteJidAlt.
-· Di grup, pengirim adalah msg.key.participant (alternatifnya di msg.key.participantAlt).
-· Jika pengiriman ke pengguna tidak dapat menemukan perangkat penerima, relayMessage sekarang
-melempar 421 alih-alih diam-diam melaporkan sukses.
-
----
-
-Kredit
-
-GrenXKontlV2 adalah fork dari Baileys, yang awalnya dibuat oleh
-Adhiraj Singh dan dikelola oleh komunitas WhiskeySockets.
-Semua kredit untuk implementasi protokol dasar diberikan kepada penulis dan kontributor asli.
-Lihat LICENSE untuk teks lisensi lengkap dan pemberitahuan hak cipta.
-
----
-
-Kontribusi
-
-Lihat CONTRIBUTING.md untuk panduan melaporkan masalah dan mengirim pull request.
-
----
-
-Disclaimer
-
-Ini bukan produk resmi WhatsApp. Penggunaan library ini untuk mengirim pesan massal atau tidak diminta
-dapat melanggar Ketentuan Layanan WhatsApp dan dapat menyebabkan nomor kamu diblokir. Gunakan dengan bijak.
-
-
-## Auto Reply Terhubung ke Socket
+Auto Reply Terhubung ke Socket
 
 Modul auto-reply tersedia melalui export utama dan dapat langsung dipasang ke event
-`messages.upsert` pada socket Baileys:
+messages.upsert pada socket rapzrapzofficial:
 
 ```javascript
-import makeWASocket, { attachSocketAutoReply } from '@poucode/baileys';
+import makeWASocket, { attachSocketAutoReply } from '@rapzrapzofficial/baileys';
 
 const sock = makeWASocket({ auth: state, logger });
 const autoReply = attachSocketAutoReply(sock, {
@@ -650,18 +615,20 @@ autoReply.handler.addRule({
 autoReply.detach();
 ```
 
-`attachSocketAutoReply` memproses pesan masuk non-self (`fromMe` diabaikan), meneruskan
-balasan melalui `sock.sendMessage`, dan memakai `sock.sendPresenceUpdate` bila tersedia.
-Gunakan `detach()` saat handler tidak lagi diperlukan. Handler tidak menyimpan aturan
+attachSocketAutoReply memproses pesan masuk non-self (fromMe diabaikan), meneruskan
+balasan melalui sock.sendMessage, dan memakai sock.sendPresenceUpdate bila tersedia.
+Gunakan detach() saat handler tidak lagi diperlukan. Handler tidak menyimpan aturan
 secara persisten; daftarkan kembali aturan saat aplikasi dijalankan.
 
+---
 
-## Rich Interactive Messages (GrenX)
+Rich Interactive Messages
 
-GrenXKontlV2 menyediakan helper pembuat native-flow WhatsApp dan method pengiriman langsung pada socket. Native-flow dikirim melalui jalur `relayMessage` milik socket, bukan hanya mengembalikan object payload.
+rapzrapzofficial menyediakan helper pembuat native-flow WhatsApp dan method pengiriman langsung pada socket.
+Native-flow dikirim melalui jalur relayMessage milik socket, bukan hanya mengembalikan object payload.
 
-```js
-import makeWASocket from '@poucode/baileys'
+```javascript
+import makeWASocket from '@rapzrapzofficial/baileys'
 
 const sock = makeWASocket(config)
 
@@ -669,7 +636,7 @@ const sock = makeWASocket(config)
 await sock.sendQuickReplyMessage('6281234567890@s.whatsapp.net', 'Pilih menu:', [
   { id: 'menu_profile', displayText: 'Profil' },
   { id: 'menu_help', displayText: 'Bantuan' }
-], { footer: 'GrenX Bot' })
+], { footer: 'Rapzrapz Bot' })
 
 // URL button
 await sock.sendUrlButtonsMessage('6281234567890@s.whatsapp.net', 'Buka situs:', [
@@ -683,7 +650,7 @@ await sock.sendListMessage('6281234567890@s.whatsapp.net', {
 })
 
 // Copy, call, gabungan, dan carousel
-await sock.sendCopyCodeMessage(jid, 'Kode promo:', 'GRENTZY', 'Salin kode')
+await sock.sendCopyCodeMessage(jid, 'Kode promo:', 'RAPZRAPZ', 'Salin kode')
 await sock.sendCallButtonMessage(jid, 'Hubungi admin:', '+6281234567890', 'Telepon')
 await sock.sendCombinedButtonsMessage(jid, 'Aksi:', [
   { type: 'reply', displayText: 'Lanjut', id: 'continue' },
@@ -694,20 +661,26 @@ await sock.sendCarouselMessage(jid, { text: 'Produk', cards: [
 ] })
 ```
 
-Helper payload juga dapat diimpor terpisah melalui `@poucode/baileys/interactive`. Fungsi helper memvalidasi jumlah tombol native-flow (1-3), field wajib, JSON button, dan URL HTTP/HTTPS sebelum payload dikirim.
+Helper payload juga dapat diimpor terpisah melalui @rapzrapzofficial/baileys/interactive. Fungsi helper
+memvalidasi jumlah tombol native-flow (1–3), field wajib, JSON button, dan URL HTTP/HTTPS sebelum
+payload dikirim.
 
-Socket methods: `sendButtonsMessage`, `sendListMessage`, `sendNativeFlowMessage`, `sendQuickReplyMessage`, `sendUrlButtonsMessage`, `sendCopyCodeMessage`, `sendCallButtonMessage`, `sendCombinedButtonsMessage`, dan `sendCarouselMessage`.
+Socket methods: sendButtonsMessage, sendListMessage, sendNativeFlowMessage,
+sendQuickReplyMessage, sendUrlButtonsMessage, sendCopyCodeMessage, sendCallButtonMessage,
+sendCombinedButtonsMessage, dan sendCarouselMessage.
 
+---
 
-## Interactive response handler
+Interactive Response Handler
 
-Native-flow quick replies, legacy buttons, and list selections can be routed to your bot handler. The helper only parses the selected ID and never executes message-provided code.
+Native-flow quick replies, legacy buttons, dan list selections dapat dirutekan ke handler bot.
+Helper hanya mem-parsing ID yang dipilih dan tidak pernah mengeksekusi kode dari pesan.
 
-```js
+```javascript
 const detachResponses = sock.onInteractiveResponse(async (response, message) => {
   switch (response.id) {
     case 'menu_help':
-      await sock.sendMessage(message.key.remoteJid, { text: 'Bantuan GrenX' })
+      await sock.sendMessage(message.key.remoteJid, { text: 'Bantuan rapzrapz' })
       break
     case 'menu_status':
       await sock.sendMessage(message.key.remoteJid, { text: 'Bot aktif.' })
@@ -719,19 +692,19 @@ const detachResponses = sock.onInteractiveResponse(async (response, message) => 
 detachResponses()
 ```
 
-## Project checks
+---
 
-```bash
-npm install
-npm run doctor
-npm run check:syntax
-npm test
-```
+Catatan Chat Pribadi vs Grup
 
-`doctor` checks the supported Node.js range, declared runtime dependencies, package export targets, and JavaScript syntax. A complete test run requires dependencies from `package.json` to be installed.
+· Balas ke msg.key.remoteJid apa adanya. Di chat pribadi bisa berupa @lid; bentuk nomor
+  telepon ada di msg.key.remoteJidAlt.
+· Di grup, pengirim adalah msg.key.participant (alternatifnya di msg.key.participantAlt).
+· Jika pengiriman ke pengguna tidak dapat menemukan perangkat penerima, relayMessage sekarang
+  melempar 421 alih-alih diam-diam melaporkan sukses.
 
+---
 
-## Validasi dan pengujian
+Validasi dan Pengujian
 
 Gunakan Node.js 22–24. Setelah dependensi terpasang, jalankan:
 
@@ -744,6 +717,38 @@ npm run test:integration
 npm test
 ```
 
-`test:unit` menjalankan pengujian fitur yang tidak memerlukan koneksi WhatsApp dan tidak mengimpor entry point utama. `test:integration` memeriksa entry point package, transport, dan skema protobuf; pengujian ini membutuhkan seluruh dependensi runtime. `npm test` tetap menjalankan suite lengkap.
+· npm run doctor — memeriksa rentang Node.js yang didukung, dependensi runtime, target export
+  package, dan sintaks JavaScript.
+· npm run check:syntax — cek sintaks seluruh file JavaScript.
+· npm run test:unit — menjalankan pengujian fitur yang tidak memerlukan koneksi WhatsApp dan
+  tidak mengimpor entry point utama.
+· npm run test:integration — memeriksa entry point package, transport, dan skema protobuf;
+  membutuhkan seluruh dependensi runtime.
+· npm test — menjalankan suite lengkap.
 
-Jika `npm install` gagal, jangan menghapus dependensi inti untuk memaksa test lulus. Periksa koneksi registry npm, akses Git untuk dependency `libsignal`, lalu ulangi instalasi sebelum menjalankan integration test.
+Jika npm install gagal, jangan menghapus dependensi inti untuk memaksa test lulus. Periksa
+koneksi registry npm, akses Git untuk dependency libsignal, lalu ulangi instalasi sebelum
+menjalankan integration test.
+
+---
+
+Kredit
+
+rapzrapzofficial adalah fork dari Baileys, yang awalnya dibuat oleh Adhiraj Singh dan
+dikelola oleh komunitas WhiskeySockets.
+Semua kredit untuk implementasi protokol dasar diberikan kepada penulis dan kontributor asli.
+Lihat LICENSE untuk teks lisensi lengkap dan pemberitahuan hak cipta.
+
+---
+
+Kontribusi
+
+Lihat CONTRIBUTING.md untuk panduan melaporkan masalah dan mengirim pull request.
+
+---
+
+Disclaimer
+
+Ini bukan produk resmi WhatsApp. Penggunaan library ini untuk mengirim pesan massal atau tidak
+diminta dapat melanggar Ketentuan Layanan WhatsApp dan dapat menyebabkan nomor kamu diblokir.
+Gunakan dengan bijak.
