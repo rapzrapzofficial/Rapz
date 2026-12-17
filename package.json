@@ -84,7 +84,8 @@
       "types": "./lib/Modules/index.d.ts",
       "import": "./lib/Modules/index.js",
       "default": "./lib/Modules/index.js"
-    },
+    }
+  },
   "files": [
     "lib/**/*",
     "WAProto/**/*",
@@ -173,9 +174,15 @@
     "link-preview-js": "^3.0.0"
   },
   "peerDependenciesMeta": {
-    "audio-decode": { "optional": true },
-    "jimp": { "optional": true },
-    "link-preview-js": { "optional": true }
+    "audio-decode": {
+      "optional": true
+    },
+    "jimp": {
+      "optional": true
+    },
+    "link-preview-js": {
+      "optional": true
+    }
   },
   "packageManager": "yarn@4.9.2",
   "engines": {
