@@ -85,12 +85,6 @@
       "import": "./lib/Modules/index.js",
       "default": "./lib/Modules/index.js"
     },
-    "./newsletter": {
-      "types": "./lib/Newsletter/index.d.ts",
-      "import": "./lib/Newsletter/index.js",
-      "default": "./lib/Newsletter/index.js"
-    }
-  },
   "files": [
     "lib/**/*",
     "WAProto/**/*",
