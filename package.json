@@ -1,35 +1,31 @@
 {
-  "name": "@rapzrapzofficial/baileys",
+  "name": "@poucode/baileys",
   "type": "module",
   "version": "2.0.1",
-  "description": "Rapzrapz Baileys — WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, rate limiter, queue manager, and pairing 4 mode",
+  "description": "WaBail — PouCode fork of Baileys: WhatsApp Web WebSocket library with merged extra socket layers (privacy, interop, GraphQL, message builder), sticker packs, SQLite auth state, native rich message support, anti-ban sender, and anti-crash protection",
   "keywords": [
-    "rapzrapzofficial",
-    "rapz",
+    "poucode",
     "baileys",
     "whatsapp",
     "whatsapp-api",
     "whatsapp-web",
     "wa-bot",
     "whatsapp bot",
-    "rapzrapz",
+    "wabail",
     "whatsapp-bot",
     "rich-message",
     "markdown",
     "genai",
     "anti-ban",
-    "pairing"
+    "anti-crash"
   ],
-  "homepage": "https://github.com/rapzrapzofficial/Rapz",
+  "homepage": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rapzrapzofficial/Rapz.git"
-  },
-  "bugs": {
-    "url": "https://github.com/rapzrapzofficial/Rapz/issues"
+    "url": "git+https://github.com/GrenXNewBaileyssV2/GrenXKontlV2.git"
   },
   "license": "MIT",
-  "author": "rapzrapzofficial",
+  "author": "PouCode",
   "main": "lib/index.js",
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -44,47 +40,22 @@
       "import": "./lib/Utils/rich-message-utils.js",
       "default": "./lib/Utils/rich-message-utils.js"
     },
+    "./anti-ban": {
+      "types": "./lib/Utils/anti-ban-sender.d.ts",
+      "import": "./lib/Utils/anti-ban-sender.js",
+      "default": "./lib/Utils/anti-ban-sender.js"
+    },
+    "./anti-crash": {
+      "types": "./lib/Utils/anti-crash.d.ts",
+      "import": "./lib/Utils/anti-crash.js",
+      "default": "./lib/Utils/anti-crash.js"
+    },
     "./WAProto": {
       "types": "./WAProto/index.d.ts",
       "import": "./WAProto/index.js",
       "default": "./WAProto/index.js"
     },
-    "./schema": {
-      "types": "./lib/Utils/proto-schema.d.ts",
-      "import": "./lib/Utils/proto-schema.js",
-      "default": "./lib/Utils/proto-schema.js"
-    },
-    "./package.json": "./package.json",
-    "./interactive": {
-      "types": "./lib/Utils/interactive-message.d.ts",
-      "import": "./lib/Utils/interactive-message.js",
-      "default": "./lib/Utils/interactive-message.js"
-    },
-    "./auto-reply": {
-      "types": "./lib/Utils/auto-reply.d.ts",
-      "import": "./lib/Utils/auto-reply.js",
-      "default": "./lib/Utils/auto-reply.js"
-    },
-    "./interactive-response": {
-      "types": "./lib/Utils/interactive-response.d.ts",
-      "import": "./lib/Utils/interactive-response.js",
-      "default": "./lib/Utils/interactive-response.js"
-    },
-    "./utils": {
-      "types": "./lib/Utils/index.d.ts",
-      "import": "./lib/Utils/index.js",
-      "default": "./lib/Utils/index.js"
-    },
-    "./builder": {
-      "types": "./lib/Builder/index.d.ts",
-      "import": "./lib/Builder/index.js",
-      "default": "./lib/Builder/index.js"
-    },
-    "./modules": {
-      "types": "./lib/Modules/index.d.ts",
-      "import": "./lib/Modules/index.js",
-      "default": "./lib/Modules/index.js"
-    }
+    "./package.json": "./package.json"
   },
   "files": [
     "lib/**/*",
@@ -92,12 +63,10 @@
     "engine-requirements.js"
   ],
   "scripts": {
-    "preinstall": "node engine-requirements.js",
-    "check:engine": "node engine-requirements.js",
     "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('lib',{recursive:true,force:true}))\"",
-    "build:all": "npm run check:syntax && npm run doctor && npm test",
+    "build:all": "npm run build:tsc && npm run build:docs",
     "build:docs": "typedoc",
-    "build:tsc": "npm run check:syntax && npm run doctor",
+    "build:tsc": "tsc -p tsconfig.json && tsc-esm-fix --target=lib",
     "changelog:last": "conventional-changelog -p angular -r 2",
     "changelog:preview": "conventional-changelog -p angular -u",
     "gen:protobuf": "sh WAProto/GenerateStatics.sh",
@@ -105,20 +74,17 @@
     "lint:fix": "eslint src --fix --ext .js,.ts,.jsx,.tsx",
     "prepack": "npm run build:tsc",
     "prepare": "",
+    "preinstall": "node ./engine-requirements.js",
     "release": "release-it",
-    "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/auto-reply.test.mjs",
+    "test": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs",
     "test:smoke": "node --test test/smoke.test.mjs",
     "test:transports": "node --test test/transports.test.mjs",
     "test:features": "node --test test/features.test.mjs",
     "test:proto": "node --test test/proto.test.mjs",
     "test:rich": "node --test test/rich.test.mjs",
-    "test:all": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/auto-reply.test.mjs",
-    "test:interactive": "node --test test/interactive-message.test.mjs",
-    "test:interactive-response": "node --test test/interactive-response.test.mjs",
-    "test:unit": "node --test test/auto-reply.test.mjs test/features.test.mjs test/interactive-message.test.mjs test/interactive-response.test.mjs test/rich.test.mjs",
-    "test:integration": "node --test test/smoke.test.mjs test/transports.test.mjs test/proto.test.mjs",
-    "doctor": "node scripts/doctor.js",
-    "check:syntax": "node scripts/check-syntax.js"
+    "test:antiban": "node --test test/anti-ban.test.mjs",
+    "test:anticrash": "node --test test/anti-crash.test.mjs",
+    "test:all": "node --test test/smoke.test.mjs test/transports.test.mjs test/features.test.mjs test/proto.test.mjs test/rich.test.mjs test/anti-ban.test.mjs test/anti-crash.test.mjs"
   },
   "dependencies": {
     "@cacheable/node-cache": "^1.4.0",
@@ -140,7 +106,7 @@
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.31.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^20.9.0",
     "@types/ws": "^8.0.0",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
@@ -171,22 +137,50 @@
   "peerDependencies": {
     "audio-decode": "^2.1.3",
     "jimp": "^1.6.1",
-    "link-preview-js": "^3.0.0"
+    "link-preview-js": "^3.0.0",
+    "sharp": "*"
   },
   "peerDependenciesMeta": {
-    "audio-decode": {
-      "optional": true
-    },
-    "jimp": {
-      "optional": true
-    },
-    "link-preview-js": {
-      "optional": true
-    }
+    "audio-decode": { "optional": true },
+    "jimp": { "optional": true },
+    "link-preview-js": { "optional": true },
+    "sharp": { "optional": true }
+  },
+  "resolutions": {
+    "ajv@npm:^6.12.4": "^6.14.0",
+    "basic-ftp": "^5.2.4",
+    "brace-expansion@npm:^1.1.7": "^1.1.13",
+    "brace-expansion@npm:^2.0.1": "^2.0.3",
+    "flatted": "^3.4.2",
+    "glob@npm:^10.2.2": "^10.5.0",
+    "glob@npm:^10.3.10": "^10.5.0",
+    "glob@npm:^10.5.0": "^10.5.0",
+    "handlebars": "^4.7.9",
+    "ip-address": "^10.1.1",
+    "js-yaml@npm:^3.13.1": "^3.14.2",
+    "js-yaml@npm:^4.1.0": "^4.1.1",
+    "markdown-it": "^14.1.1",
+    "minimatch@npm:^3.0.4": "^3.1.5",
+    "minimatch@npm:^3.1.2": "^3.1.5",
+    "minimatch@npm:^5.0.1": "^5.1.8",
+    "minimatch@npm:^9.0.4": "^9.0.9",
+    "minimatch@npm:^9.0.5": "^9.0.9",
+    "picomatch@npm:^2.0.4": "^2.3.2",
+    "picomatch@npm:^2.3.1": "^2.3.2",
+    "picomatch@npm:^4.0.0": "^4.0.4",
+    "picomatch@npm:^4.0.2": "^4.0.4",
+    "socks": "^2.8.8",
+    "tar": "^7.5.11",
+    "tmp": "^0.2.5",
+    "underscore": "^1.13.8",
+    "yaml@npm:^2.6.1": "^2.8.4"
   },
   "packageManager": "yarn@4.9.2",
   "engines": {
-    "node": ">=23.0.0"
+    "node": ">=23.0.0 <25.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/GrenXNewBaileyssV2/GrenXKontlV2/issues"
   },
   "contributors": [
     "WhiskeySockets (original Baileys authors)"
